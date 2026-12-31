@@ -216,3 +216,231 @@ fn source_and_replacement_have_independent_byte_limits() {
     assert_eq!(render(large.as_bytes(), b"x"), None);
     assert_eq!(render(TEMPLATE, &vec![b'r'; LIMIT + 1]), None);
 }
+
+use app::{accepted, challenge, execute, io, mode, receipt, status, Report};
+use std::fs;
+use std::io::{Error, ErrorKind};
+use std::path::Path;
+
+const POLICY: &[u8] = include_bytes!("../../../examples/review/policy.rs");
+const SUCCESS: &[u8] = b"\n# env-dep:VERUSDOC\nverification results:: 2 verified, 0 errors\n";
+
+#[test]
+fn check_only_compares_and_only_proved_changes_publish() {
+    assert_eq!(mode(b"check"), Some(false));
+    assert_eq!(mode(b"generate"), Some(true));
+    assert_eq!(mode(b"Generate"), None);
+    assert_eq!(mode(b"check\0"), None);
+    for (report, exit, message) in [
+        (Report::Updated, 0, "generated SKILL.md"),
+        (Report::Clean, 0, "up to date"),
+        (Report::Drift, 1, "SKILL.md differs or is absent"),
+        (Report::Invalid, 2, "invalid policy or template"),
+        (Report::Unproved, 2, "policy verification failed"),
+        (Report::WriteFailed, 2, "could not replace SKILL.md"),
+    ] {
+        assert_eq!(status(report), (exit, message));
+    }
+    let mut changed = GOLDEN.to_vec();
+    changed[0] ^= 1;
+    for current in [None, Some(GOLDEN), Some(changed.as_slice())] {
+        for write in [false, true] {
+            for proven in [false, true] {
+                for writable in [false, true] {
+                    let mut calls = Vec::new();
+                    let report = execute(
+                        write,
+                        POLICY,
+                        TEMPLATE,
+                        current,
+                        |_| proven,
+                        |data| {
+                            calls.push(data.to_vec());
+                            writable
+                        },
+                    );
+                    let expected = if !proven {
+                        Report::Unproved
+                    } else if current == Some(GOLDEN) {
+                        Report::Clean
+                    } else if !write {
+                        Report::Drift
+                    } else if writable {
+                        Report::Updated
+                    } else {
+                        Report::WriteFailed
+                    };
+                    assert_eq!(report, expected);
+                    if matches!(expected, Report::Updated | Report::WriteFailed) {
+                        assert_eq!(calls, [GOLDEN]);
+                    } else {
+                        assert!(calls.is_empty());
+                    }
+                }
+            }
+        }
+    }
+    for (p, t) in [(b"" as &[u8], TEMPLATE), (POLICY, b"" as &[u8])] {
+        assert_eq!(
+            execute(true, p, t, None, |_| panic!(), |_| panic!()),
+            Report::Invalid
+        );
+    }
+}
+
+#[test]
+fn proof_input_covers_exact_claims_and_source() {
+    for line in [
+        "// limits: 2210",
+        "// limits: 22100\n",
+        "// limits: 2213\n",
+        "// LIMITS: 2210\n",
+        "// limits: -210\n",
+        "// limits: 1210\r",
+    ] {
+        assert!(challenge(line.as_bytes()).is_none());
+    }
+    let mut big = POLICY.to_vec();
+    big.resize(65536, b' ');
+    assert!(challenge(&big).is_some());
+    big.push(b' ');
+    assert!(challenge(&big).is_none());
+    for n in 0..81 {
+        let values = [n / 27, n / 9 % 3, n / 3 % 3, n % 3];
+        let [a, b, c, d] = values;
+        let input = format!("// limits: {a}{b}{c}{d}\r\n// example");
+        let (code, caps) = challenge(input.as_bytes()).unwrap();
+        assert_eq!(caps, values);
+        let expected=format!("vstd::prelude::verus! {{ fn check_limits() {{ let a=limit(1); assert(a=={a}); let b=limit(2); assert(b=={b}); let c=limit(3); assert(c=={c}); let d=limit(4); assert(d=={d}); }} }}\n{input}");
+        assert_eq!(code, expected.as_bytes());
+    }
+    for count in ["", "0", "1", "01", "-2", "2 errors", "2", "25"] {
+        let raw =
+            format!("\n# env-dep:VERUSDOC\nverification results:: {count} verified, 0 errors\n");
+        assert_eq!(receipt(raw.as_bytes()), matches!(count, "2" | "25"));
+    }
+    assert!(!receipt(&SUCCESS[1..]));
+    assert!(!receipt(&SUCCESS[..SUCCESS.len() - 1]));
+    assert!(!receipt(b""));
+    for bits in 0..8 {
+        assert_eq!(
+            accepted(bits & 1 > 0, bits & 2 > 0, bits & 4 > 0),
+            bits == 7
+        );
+    }
+}
+
+fn mock_compiler(
+    program: &str,
+    args: &[&str],
+    input: &[u8],
+) -> std::io::Result<(bool, bool, Vec<u8>)> {
+    assert_eq!(program, "verus");
+    assert_eq!(
+        args,
+        [
+            "--no-cheating",
+            "--no-external-by-default",
+            "--crate-type=lib",
+            "--compile",
+            "--emit=dep-info",
+            "-o",
+            "-",
+            "-"
+        ]
+    );
+    assert_eq!(input, challenge(POLICY).unwrap().0);
+    Ok((true, true, SUCCESS.to_vec()))
+}
+
+#[test]
+fn failed_boundaries_keep_last_good_file_and_unrelated_bytes() {
+    let root = std::env::current_exe()
+        .unwrap()
+        .with_extension(format!("scratch-{}", std::process::id()));
+    fs::create_dir(&root).unwrap();
+    let policy = root.join("policy.rs");
+    let source = root.join("SKILL.in.md");
+    let output = root.join("SKILL.md");
+    let unrelated = root.join("AGENTS.md");
+    fs::write(&unrelated, b"unrelated").unwrap();
+    let never = |_: &Path, _: &[u8]| -> std::io::Result<()> { panic!("unexpected publication") };
+    assert_eq!(
+        io::run(true, &root, mock_compiler, never)
+            .unwrap_err()
+            .kind(),
+        ErrorKind::NotFound
+    );
+    fs::write(&policy, POLICY).unwrap();
+    fs::write(&source, [0xff]).unwrap();
+    assert!(io::run(true, &root, mock_compiler, never).is_err());
+    fs::write(&source, TEMPLATE).unwrap();
+    assert_eq!(
+        io::run(false, &root, mock_compiler, never).unwrap(),
+        Report::Drift
+    );
+    assert!(!output.exists());
+    fs::write(&output, b"last good").unwrap();
+    for reply in [
+        (false, false, SUCCESS.to_vec()),
+        (true, true, vec![]),
+        (true, false, SUCCESS.to_vec()),
+    ] {
+        assert_eq!(
+            io::run(true, &root, |_, _, _| Ok(reply), never).unwrap(),
+            Report::Unproved
+        );
+    }
+    for kind in [
+        ErrorKind::NotFound,
+        ErrorKind::BrokenPipe,
+        ErrorKind::TimedOut,
+    ] {
+        assert_eq!(
+            io::run(true, &root, |_, _, _| Err(Error::from(kind)), never)
+                .unwrap_err()
+                .kind(),
+            kind
+        );
+    }
+    for kind in [ErrorKind::PermissionDenied, ErrorKind::Interrupted] {
+        assert_eq!(
+            io::run(true, &root, mock_compiler, |_, _| Err(Error::from(kind)))
+                .unwrap_err()
+                .kind(),
+            kind
+        );
+    }
+    let temp = root.join(format!(".SKILL.md.{}.tmp", std::process::id()));
+    fs::write(&temp, b"someone else's output").unwrap();
+    assert_eq!(
+        io::run(true, &root, mock_compiler, io::replace)
+            .unwrap_err()
+            .kind(),
+        ErrorKind::AlreadyExists
+    );
+    assert_eq!(fs::read(&temp).unwrap(), b"someone else's output");
+    fs::remove_file(&temp).unwrap();
+    assert_eq!(fs::read(&output).unwrap(), b"last good");
+    assert_eq!(
+        io::run(true, &root, mock_compiler, io::replace).unwrap(),
+        Report::Updated
+    );
+    assert_eq!(fs::read(&output).unwrap(), GOLDEN);
+    assert_eq!(
+        io::run(true, &root, mock_compiler, never).unwrap(),
+        Report::Clean
+    );
+    assert_eq!(
+        io::run(false, &root, mock_compiler, never).unwrap(),
+        Report::Clean
+    );
+    fs::remove_file(&output).unwrap();
+    std::os::unix::fs::symlink(&unrelated, &output).unwrap();
+    assert!(io::run(true, &root, mock_compiler, never).is_err());
+    assert_eq!(fs::read(&unrelated).unwrap(), b"unrelated");
+    for file in [policy, source, output, unrelated] {
+        fs::remove_file(file).unwrap();
+    }
+    fs::remove_dir(&root).unwrap();
+}

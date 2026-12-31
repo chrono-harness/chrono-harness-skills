@@ -59,7 +59,11 @@ pub fn decide(cap: u8, request: u8, grant: u8, available: bool, empty: bool) -> 
         return 1;
     }
     if cap == 1 || request == 1 {
-        if empty { 4 } else { 2 }
+        if empty {
+            4
+        } else {
+            2
+        }
     } else if empty {
         5
     } else {

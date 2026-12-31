@@ -69,9 +69,13 @@
       "GITHUB_RUN_ATTEMPT",
       "GITHUB_JOB",
       "GH_TOKEN",
-      "RUNNER_TEMP"
+      "RUNNER_TEMP",
+      "CARGO_HOME",
+      "RUSTUP_HOME"
     ],
-    "values": {},
+    "values": {
+      "RUSTUP_TOOLCHAIN": "1.100.1"
+    },
     "inputs": [
       {
         "id": "installed-registration",
@@ -141,6 +145,72 @@
       {
         "id": "proof-verus-launcher",
         "location": ".chrono-harness/bin/verus",
+        "presence": "present"
+      },
+      {
+        "id": "verus",
+        "relative_to_tool": "verus",
+        "location": "verus",
+        "presence": "present"
+      },
+      {
+        "id": "verus-backend",
+        "relative_to_tool": "verus",
+        "location": "rust_verify",
+        "presence": "present"
+      },
+      {
+        "id": "verus-solver",
+        "relative_to_tool": "verus",
+        "location": "z3",
+        "presence": "present"
+      },
+      {
+        "id": "verus-vstd-proof",
+        "relative_to_tool": "verus",
+        "location": "vstd.vir",
+        "presence": "present"
+      },
+      {
+        "id": "verus-vstd-rlib",
+        "relative_to_tool": "verus",
+        "location": "libvstd.rlib",
+        "presence": "present"
+      },
+      {
+        "id": "verus-builtin-rlib",
+        "relative_to_tool": "verus",
+        "location": "libverus_builtin.rlib",
+        "presence": "present"
+      },
+      {
+        "id": "verus-builtin-macros",
+        "relative_to_tool": "verus",
+        "location": "libverus_builtin_macros.dylib",
+        "presence": "present"
+      },
+      {
+        "id": "verus-state-machine-macros",
+        "relative_to_tool": "verus",
+        "location": "libverus_state_machines_macros.dylib",
+        "presence": "present"
+      },
+      {
+        "id": "rust-cargo",
+        "relative_to_sysroot": {
+          "tool": "verus",
+          "target": "aarch64-apple-darwin"
+        },
+        "location": "bin/cargo",
+        "presence": "present"
+      },
+      {
+        "id": "rust-rustc",
+        "relative_to_sysroot": {
+          "tool": "verus",
+          "target": "aarch64-apple-darwin"
+        },
+        "location": "bin/rustc",
         "presence": "present"
       }
     ],
@@ -308,6 +378,68 @@
           "tool:verus",
           "input:proof-verus-launcher"
         ]
+      },
+      {
+        "id": "check-skills-contracts",
+        "consumer": "project:skills",
+        "kind": "registered-tool-execution",
+        "inputs": [
+          "tool:chrono-judge-registration",
+          "input:installed-registration"
+        ]
+      },
+      {
+        "id": "verify-skills",
+        "consumer": "project:skills",
+        "kind": "verus-library-verification",
+        "inputs": [
+          "tool:verus",
+          "input:proof-verus-launcher",
+          "input:verus",
+          "input:verus-backend",
+          "input:verus-solver",
+          "input:verus-vstd-proof",
+          "input:verus-vstd-rlib",
+          "input:verus-builtin-rlib",
+          "input:verus-builtin-macros",
+          "input:verus-state-machine-macros",
+          "environment:PATH",
+          "environment:HOME",
+          "environment:RUSTUP_HOME",
+          "environment:RUSTUP_TOOLCHAIN"
+        ]
+      },
+      {
+        "id": "build-skills",
+        "consumer": "project:skills",
+        "kind": "native-build",
+        "inputs": [
+          "tool:cargo",
+          "tool:rustc",
+          "input:rust-cargo",
+          "input:rust-rustc",
+          "environment:CARGO_HOME",
+          "environment:PATH",
+          "environment:HOME",
+          "environment:RUSTUP_HOME",
+          "environment:RUSTUP_TOOLCHAIN"
+        ]
+      },
+      {
+        "id": "test-skills",
+        "consumer": "project:skills-tests",
+        "kind": "native-build-and-test",
+        "inputs": [
+          "tool:cargo",
+          "tool:rustc",
+          "input:rust-cargo",
+          "input:rust-rustc",
+          "environment:CARGO_HOME",
+          "environment:PATH",
+          "environment:HOME",
+          "environment:RUSTUP_HOME",
+          "environment:RUSTUP_TOOLCHAIN"
+        ]
       }
     ]
   },
@@ -431,6 +563,22 @@
       "version_argv": [
         "--version"
       ]
+    },
+    {
+      "id": "cargo",
+      "program": "cargo",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ]
+    },
+    {
+      "id": "rustc",
+      "program": "rustc",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ]
     }
   ],
   "semantic_fields": [],
@@ -497,6 +645,12 @@
           "test:rust-proof-policy-tests"
         ],
         "report_path": ".chrono-harness/state/rust-proof-policy/check.json"
+      },
+      "skills": {
+        "tests": [
+          "test:skills-tests"
+        ],
+        "report_path": ".chrono-harness/state/skills/check.json"
       }
     },
     "shared_operations": {},

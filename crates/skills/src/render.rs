@@ -140,7 +140,7 @@ pub fn render(source: &[u8], rows: &[u8]) -> Option<Vec<u8>> {
     append(&mut result, &source[end..]);
     #[cfg(verus_keep_ghost)]
     vstd::prelude::proof! {
-        assert(result@ =~= source@.take(i as int) + rows@ + source@.skip(end as int));
+        assert(result@ == source@.take(i as int) + rows@ + source@.skip(end as int));
     }
     Some(result)
 }
