@@ -818,6 +818,17 @@
         "role": "data",
         "roots": []
       }
+    },
+    {
+      "path": "spec/catalog.zh-CN.json",
+      "owner": "host",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
     }
   ],
   "project_edges": [
