@@ -3,6 +3,22 @@
 #[path = "../../skills/src/main.rs"]
 mod app;
 
+#[test]
+fn version_probe_takes_no_project_or_extra_operands() {
+    assert!(app::version_request(b"--version", true));
+    assert!(!app::version_request(b"--version", false));
+    assert!(!app::version_request(b"version", true));
+    assert_eq!(app::io::entry(["--version".into()].into_iter()), 0);
+    assert_eq!(
+        app::io::entry(["--version".into(), ".".into()].into_iter()),
+        2
+    );
+    assert_eq!(
+        app::io::entry(["--version".into(), ".".into(), "x".into()].into_iter()),
+        2
+    );
+}
+
 use app::policy::{decide, rows};
 use app::render::render;
 

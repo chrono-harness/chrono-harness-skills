@@ -1,0 +1,10 @@
+{
+  "binary": "chrono-skills",
+  "build": ".github/release/build.sh",
+  "check": {
+    "file": "file-checks.yml",
+    "name": "check"
+  },
+  "kind": "binary",
+  "version": "0.1.0"
+}

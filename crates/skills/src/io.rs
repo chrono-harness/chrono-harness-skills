@@ -118,9 +118,16 @@ pub fn run(
     }
 }
 
-// verus-boundary 3ec043630998e987817938a5a1cff24572a95176c89c726f9045b55526560d82 Reads native arguments and emits protocol messages and exit status.
+// verus-boundary 4ef852c32f1c368eda830441e0a7ad38e43fb1c838c6f6203d1a0e067fa900c9 Reads native arguments and emits protocol messages and exit status.
 pub fn entry(mut args: impl Iterator<Item = OsString>) -> u8 {
     let result = match (args.next(), args.next(), args.next()) {
+        (Some(op), dir, None) if super::version_request(op.as_bytes(), dir.is_none()) => {
+            println!(
+                "chrono-skills {}",
+                option_env!("CARGO_PKG_VERSION").unwrap_or("unpackaged")
+            );
+            return 0;
+        }
         (Some(op), Some(dir), None) if !dir.is_empty() => match mode(op.as_bytes()) {
             Some(generate) => Some(run(generate, Path::new(&dir), compile, replace)),
             None => None,
@@ -142,7 +149,7 @@ pub fn entry(mut args: impl Iterator<Item = OsString>) -> u8 {
             2
         }
         None => {
-            eprintln!("usage: chrono-skills generate|check DIRECTORY");
+            eprintln!("usage: chrono-skills --version | generate|check DIRECTORY");
             2
         }
     }
