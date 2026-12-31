@@ -1,0 +1,46 @@
+[
+  {"requirement":"skills/decide","criterion":"20a68f0e3d6c18ba60df6b3be593379aec574e64","kind":"source","path":"crates/skills/src/policy.rs","owner":"skills"},
+  {"requirement":"skills/decide","criterion":"20a68f0e3d6c18ba60df6b3be593379aec574e64","kind":"proof","path":"crates/skills/src/policy.rs","owner":"skills"},
+  {"requirement":"skills/decide","criterion":"20a68f0e3d6c18ba60df6b3be593379aec574e64","kind":"test","path":"crates/skills-tests/src/lib.rs","owner":"skills-tests"},
+  {"requirement":"skills/decide","criterion":"20a68f0e3d6c18ba60df6b3be593379aec574e64","kind":"document","path":"README.md","owner":"host"},
+  {"requirement":"skills/decide","criterion":"20a68f0e3d6c18ba60df6b3be593379aec574e64","kind":"host","path":".chrono-harness/projects.json","owner":"host-registrations"},
+  {"requirement":"skills/decide","criterion":"20a68f0e3d6c18ba60df6b3be593379aec574e64","kind":"rule","rule":"test.behavior","repository":"chrono-harness/chrono-harness-instructions","sha256":"035ccea7296d846de294de982d995926fb46b2b34c5038941e29a2027c2f83f1"},
+
+  {"requirement":"skills/decide","criterion":"457b719142c7059529b623e406f9fb6ab2007a79","kind":"source","path":"crates/skills/src/policy.rs","owner":"skills"},
+  {"requirement":"skills/decide","criterion":"457b719142c7059529b623e406f9fb6ab2007a79","kind":"proof","path":"crates/skills/src/policy.rs","owner":"skills"},
+  {"requirement":"skills/decide","criterion":"457b719142c7059529b623e406f9fb6ab2007a79","kind":"test","path":"crates/skills-tests/src/lib.rs","owner":"skills-tests"},
+  {"requirement":"skills/decide","criterion":"457b719142c7059529b623e406f9fb6ab2007a79","kind":"document","path":"README.md","owner":"host"},
+  {"requirement":"skills/decide","criterion":"457b719142c7059529b623e406f9fb6ab2007a79","kind":"host","path":".chrono-harness/projects.json","owner":"host-registrations"},
+  {"requirement":"skills/decide","criterion":"457b719142c7059529b623e406f9fb6ab2007a79","kind":"rule","rule":"method.development-languages","repository":"chrono-harness/chrono-harness-instructions","sha256":"f1d6c18e6863e2034617f1246a6ec1745b4a325fbd9fcbd80e50749e6d986376"},
+
+  {"requirement":"skills/project","criterion":"2258a5074885f27123b4071f3f31bab06d6106da","kind":"source","path":"crates/skills/src/main.rs","owner":"skills"},
+  {"requirement":"skills/project","criterion":"2258a5074885f27123b4071f3f31bab06d6106da","kind":"proof","path":"crates/skills/src/render.rs","owner":"skills"},
+  {"requirement":"skills/project","criterion":"2258a5074885f27123b4071f3f31bab06d6106da","kind":"test","path":"crates/skills-tests/src/lib.rs","owner":"skills-tests"},
+  {"requirement":"skills/project","criterion":"2258a5074885f27123b4071f3f31bab06d6106da","kind":"document","path":"README.md","owner":"host"},
+  {"requirement":"skills/project","criterion":"2258a5074885f27123b4071f3f31bab06d6106da","kind":"host","path":".chrono-harness/projects.json","owner":"host-registrations"},
+  {"requirement":"skills/project","criterion":"2258a5074885f27123b4071f3f31bab06d6106da","kind":"source","path":"crates/skills/src/io.rs","owner":"skills"},
+  {"requirement":"skills/project","criterion":"2258a5074885f27123b4071f3f31bab06d6106da","kind":"rule","rule":"method.development-languages","repository":"chrono-harness/chrono-harness-instructions","sha256":"f1d6c18e6863e2034617f1246a6ec1745b4a325fbd9fcbd80e50749e6d986376"},
+
+  {"requirement":"skills/project","criterion":"a3927b662bd05217f179cf4ebd410b21b62b0c41","kind":"source","path":"crates/skills/src/render.rs","owner":"skills"},
+  {"requirement":"skills/project","criterion":"a3927b662bd05217f179cf4ebd410b21b62b0c41","kind":"proof","path":"crates/skills/src/policy.rs","owner":"skills"},
+  {"requirement":"skills/project","criterion":"a3927b662bd05217f179cf4ebd410b21b62b0c41","kind":"test","path":"crates/skills-tests/src/lib.rs","owner":"skills-tests"},
+  {"requirement":"skills/project","criterion":"a3927b662bd05217f179cf4ebd410b21b62b0c41","kind":"document","path":"README.md","owner":"host"},
+  {"requirement":"skills/project","criterion":"a3927b662bd05217f179cf4ebd410b21b62b0c41","kind":"host","path":".chrono-harness/projects.json","owner":"host-registrations"},
+  {"requirement":"skills/project","criterion":"a3927b662bd05217f179cf4ebd410b21b62b0c41","kind":"test","path":"examples/review/SKILL.md","owner":"skills-tests"},
+  {"requirement":"skills/project","criterion":"a3927b662bd05217f179cf4ebd410b21b62b0c41","kind":"rule","rule":"test.behavior","repository":"chrono-harness/chrono-harness-instructions","sha256":"035ccea7296d846de294de982d995926fb46b2b34c5038941e29a2027c2f83f1"},
+
+  {"requirement":"skills/check","criterion":"4b83986335dc23b01d8bbaca0ca5a09eae01af00","kind":"source","path":"crates/skills/src/main.rs","owner":"skills"},
+  {"requirement":"skills/check","criterion":"4b83986335dc23b01d8bbaca0ca5a09eae01af00","kind":"proof","path":"crates/skills/src/main.rs","owner":"skills"},
+  {"requirement":"skills/check","criterion":"4b83986335dc23b01d8bbaca0ca5a09eae01af00","kind":"test","path":"crates/skills-tests/src/lib.rs","owner":"skills-tests"},
+  {"requirement":"skills/check","criterion":"4b83986335dc23b01d8bbaca0ca5a09eae01af00","kind":"document","path":"README.md","owner":"host"},
+  {"requirement":"skills/check","criterion":"4b83986335dc23b01d8bbaca0ca5a09eae01af00","kind":"host","path":".chrono-harness/projects.json","owner":"host-registrations"},
+  {"requirement":"skills/check","criterion":"4b83986335dc23b01d8bbaca0ca5a09eae01af00","kind":"source","path":"crates/skills/src/io.rs","owner":"skills"},
+  {"requirement":"skills/check","criterion":"4b83986335dc23b01d8bbaca0ca5a09eae01af00","kind":"rule","rule":"evidence.program-state","repository":"chrono-harness/chrono-harness-instructions","sha256":"eefe38e1d01b1a7d216ca2df509a30c2caff30e4d43369db4e5040812c0600f0"},
+
+  {"requirement":"skills/check","criterion":"16c1c8c80690de9ec1b44779006ff1e9fa0f8b8c","kind":"source","path":"crates/skills/src/io.rs","owner":"skills"},
+  {"requirement":"skills/check","criterion":"16c1c8c80690de9ec1b44779006ff1e9fa0f8b8c","kind":"proof","path":"crates/skills/src/main.rs","owner":"skills"},
+  {"requirement":"skills/check","criterion":"16c1c8c80690de9ec1b44779006ff1e9fa0f8b8c","kind":"test","path":"crates/skills-tests/src/lib.rs","owner":"skills-tests"},
+  {"requirement":"skills/check","criterion":"16c1c8c80690de9ec1b44779006ff1e9fa0f8b8c","kind":"document","path":"README.md","owner":"host"},
+  {"requirement":"skills/check","criterion":"16c1c8c80690de9ec1b44779006ff1e9fa0f8b8c","kind":"host","path":".chrono-harness/ci/check.json","owner":"host"},
+  {"requirement":"skills/check","criterion":"16c1c8c80690de9ec1b44779006ff1e9fa0f8b8c","kind":"rule","rule":"test.external-commands","repository":"chrono-harness/chrono-harness-instructions","sha256":"224a14a714e43472f1a026eb5044553710eb6edc415e1b46f2373c201ade2efe"}
+]
