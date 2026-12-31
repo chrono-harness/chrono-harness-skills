@@ -63,7 +63,7 @@ release_plan:
         file: file-checks.yml
         name: check
     kind: binary
-    version: 0.1.0
+    version: 0.1.1
 repository: "chrono-harness/chrono-harness-skills"
 required_check: check / pull_request
 roadmap_actions_lock: false

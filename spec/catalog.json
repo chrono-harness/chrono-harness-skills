@@ -51,5 +51,44 @@
         "https://github.com/chrono-harness/chrono-harness-skills/issues/9"
       ]
     }
+  ],
+  "deliveries": [
+    {
+      "requirement": "skills/decide",
+      "tag": "v0.1.1",
+      "change": "fixed",
+      "state": "ready",
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/1",
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/16",
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/4",
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/9#issuecomment-8256801050"
+      ]
+    },
+    {
+      "requirement": "skills/project",
+      "tag": "v0.1.1",
+      "change": "fixed",
+      "state": "ready",
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/16",
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/3",
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/6",
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/9#issuecomment-8256801050"
+      ]
+    },
+    {
+      "requirement": "skills/check",
+      "tag": "v0.1.1",
+      "change": "fixed",
+      "state": "ready",
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/16",
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/7",
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/8",
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/9",
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/9#issuecomment-8256801050"
+      ]
+    }
   ]
 }

@@ -1,6 +1,6 @@
 # Chrono Skills
 
-Generate and check a SKILL.md from an authored Rust policy and a Markdown template. A decision about one operation cannot grant another operation permission. The [requirements](spec/catalog.json) and [Chinese catalog](spec/catalog.zh-CN.json) define version 0.1.0.
+Generate and check a SKILL.md from an authored Rust policy and a Markdown template. A decision about one operation cannot grant another operation permission. The [requirements](spec/catalog.json) and [Chinese catalog](spec/catalog.zh-CN.json) define version 0.1.1.
 
 ## Why the distinction matters
 
