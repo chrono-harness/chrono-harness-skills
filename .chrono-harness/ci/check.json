@@ -35,6 +35,12 @@
           "test:rust-proof-policy-tests"
         ],
         "report_path": ".chrono-harness/state/rust-proof-policy/check.json"
+      },
+      "skills": {
+        "tests": [
+          "test:skills-tests"
+        ],
+        "report_path": ".chrono-harness/state/skills/check.json"
       }
     },
     "shared_operations": {},

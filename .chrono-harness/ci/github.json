@@ -47,6 +47,17 @@
       ],
       "context_path": ".chrono-harness/state/rust-proof-policy/event.json",
       "artifact_directory": ".chrono-harness/state/rust-proof-policy/"
+    },
+    "skills": {
+      "name": "Skills contracts, Verus proof and Rust tests",
+      "runs_on": "ubuntu-24.04",
+      "timeout_minutes": 45,
+      "bootstrap": [
+        "sh",
+        ".chrono-harness/ci/bootstrap.sh"
+      ],
+      "context_path": ".chrono-harness/state/skills/event.json",
+      "artifact_directory": ".chrono-harness/state/skills/"
     }
   },
   "gather": {
@@ -88,7 +99,8 @@
   "full_contexts": {
     "collection": ".chrono-harness/state/collection/full-context.json",
     "units": {
-      "rust-proof-policy": ".chrono-harness/state/rust-proof-policy/full-context.json"
+      "rust-proof-policy": ".chrono-harness/state/rust-proof-policy/full-context.json",
+      "skills": ".chrono-harness/state/skills/full-context.json"
     },
     "worktree_origin": {
       "retained_inputs": ".chrono-harness/state/inputs/retained.json",

@@ -1,0 +1,55 @@
+{
+  "schema": 2,
+  "repository": "chrono-harness/chrono-harness-skills",
+  "requirements": [
+    {
+      "id": "skills/decide",
+      "title": "逐项限定操作",
+      "behavior": "作者用 Rust 为四项独立操作分别设上限。评审者能区分拒绝、依赖暂缺和已完成的尝试。空结果不能新增授权或取消无关工作。",
+      "acceptance": [
+        "覆盖上限、请求、授权、可用性和空结果的 108 种组合。明确拒绝始终跳过。其他条件满足但缺少授权时，暂缓该操作。",
+        "单次尝试遇空结束。持续尝试遇空只在原范围内轮转。已停用的操作不能因恢复而重开。验证生产函数并拒绝关键分支的错误变体。"
+      ],
+      "requires": [
+        "judge-registration/rust-function-contracts"
+      ],
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/1",
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/4"
+      ]
+    },
+    {
+      "id": "skills/project",
+      "title": "将已证明的决策写入一份技能",
+      "behavior": "作者维护 Rust 策略及 UTF-8 模板。生成器核验当前生产者，独占生成安装用的 SKILL.md。",
+      "acceptance": [
+        "每次严格 Verus 编译都要求四个上限与实际函数相同。拒绝缺少输入、证明失败、槽位无效或超过 65,536 字节的输入。",
+        "核对全部 81 种上限组合的有序决策表。保留唯一槽位以外的每个字节和文件开头的元数据。比对独立完整样例与重复生成结果。"
+      ],
+      "requires": [
+        "skills/decide"
+      ],
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/3",
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/6"
+      ]
+    },
+    {
+      "id": "skills/check",
+      "title": "检出漂移并保留上一份技能",
+      "behavior": "安装者以所选来源核对已安装的字节。构建或写入失败时保留上一份可用文件。",
+      "acceptance": [
+        "检查相同文件时成功，遇到缺失或一字节改动时报告漂移。两种情况都不写目标。输入错误、证明失败和读写错误应与漂移区分。",
+        "注入外部操作故障并使用原始输入恢复。核对 PR 和落地提交受影响的 Rust 与 Verus 证据。测量最小与最大输入，另行保留独立读者的观察。"
+      ],
+      "requires": [
+        "skills/project"
+      ],
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/7",
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/8",
+        "https://github.com/chrono-harness/chrono-harness-skills/issues/9"
+      ]
+    }
+  ]
+}

@@ -22,6 +22,10 @@
         {
           "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
         }
       ],
       "verification": {
@@ -79,7 +83,12 @@
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ]
     },
     {
       "path": ".chrono-harness/ci/check.json",
@@ -90,6 +99,10 @@
         {
           "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
         }
       ],
       "verification": {
@@ -102,7 +115,12 @@
       "owner": "host",
       "surface": "judge-policy",
       "cost": "unmeasured",
-      "edges": [],
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ],
       "verification": {
         "role": "data",
         "roots": []
@@ -117,6 +135,10 @@
         {
           "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
         }
       ],
       "verification": {
@@ -133,6 +155,10 @@
         {
           "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
         }
       ],
       "verification": {
@@ -149,6 +175,10 @@
         {
           "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
         }
       ],
       "verification": {
@@ -260,6 +290,10 @@
         {
           "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
         }
       ],
       "verification": {
@@ -593,7 +627,12 @@
       "owner": "host",
       "surface": "judge-policy",
       "cost": "unmeasured",
-      "edges": [],
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ],
       "verification": {
         "role": "data",
         "roots": []
@@ -651,14 +690,24 @@
       "owner": "host",
       "surface": "membership",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ]
     },
     {
       "path": ".config/mise/conf.d/selected-chrono-harness.toml",
       "owner": "host",
       "surface": "membership",
       "cost": "unmeasured",
-      "edges": []
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ]
     },
     {
       "path": ".config/mise/conf.d/template-bootstrap.toml",
@@ -758,7 +807,12 @@
       "owner": "host",
       "surface": "membership",
       "cost": "unmeasured",
-      "edges": [],
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ],
       "verification": {
         "role": "data",
         "roots": []
@@ -809,7 +863,226 @@
       }
     },
     {
+      "path": "crates/skills/Cargo.lock",
+      "owner": "skills",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "crates/skills/Cargo.toml",
+      "owner": "skills",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "crates/skills/src/io.rs",
+      "owner": "skills",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "path": "crates/skills/src/main.rs",
+            "operation": "verify.skills"
+          }
+        ]
+      }
+    },
+    {
+      "path": "crates/skills/src/main.rs",
+      "owner": "skills",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "path": "crates/skills/src/main.rs",
+            "operation": "verify.skills"
+          }
+        ]
+      }
+    },
+    {
+      "path": "crates/skills/src/policy.rs",
+      "owner": "skills",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "path": "crates/skills/src/main.rs",
+            "operation": "verify.skills"
+          }
+        ]
+      }
+    },
+    {
+      "path": "crates/skills/src/render.rs",
+      "owner": "skills",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "path": "crates/skills/src/main.rs",
+            "operation": "verify.skills"
+          }
+        ]
+      }
+    },
+    {
+      "path": "crates/skills-tests/Cargo.lock",
+      "owner": "skills-tests",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "crates/skills-tests/Cargo.toml",
+      "owner": "skills-tests",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "crates/skills-tests/src/lib.rs",
+      "owner": "skills-tests",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ]
+    },
+    {
+      "path": "examples/review/SKILL.in.md",
+      "owner": "skills-tests",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "examples/review/SKILL.md",
+      "owner": "skills-tests",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "examples/review/policy.rs",
+      "owner": "skills-tests",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:skills-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
       "path": "spec/catalog.json",
+      "owner": "host",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "spec/catalog.zh-CN.json",
       "owner": "host",
       "surface": "documentation",
       "cost": "unmeasured",
@@ -1110,6 +1383,166 @@
       "from": "input:proof-verus-launcher",
       "kind": "runtime-input",
       "to": "project:host-registrations"
+    },
+    {
+      "from": "environment:CARGO_HOME",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "environment:HOME",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "environment:PATH",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "environment:RUSTUP_HOME",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "environment:RUSTUP_TOOLCHAIN",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "input:installed-registration",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "input:proof-verus-launcher",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "input:rust-cargo",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "input:rust-rustc",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "input:verus",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "input:verus-backend",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "input:verus-builtin-macros",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "input:verus-builtin-rlib",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "input:verus-solver",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "input:verus-state-machine-macros",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "input:verus-vstd-proof",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "input:verus-vstd-rlib",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "tool:cargo",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "tool:chrono-judge-registration",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "tool:rustc",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "tool:verus",
+      "kind": "runtime-input",
+      "to": "project:skills"
+    },
+    {
+      "from": "environment:CARGO_HOME",
+      "kind": "runtime-input",
+      "to": "project:skills-tests"
+    },
+    {
+      "from": "environment:HOME",
+      "kind": "runtime-input",
+      "to": "project:skills-tests"
+    },
+    {
+      "from": "environment:PATH",
+      "kind": "runtime-input",
+      "to": "project:skills-tests"
+    },
+    {
+      "from": "environment:RUSTUP_HOME",
+      "kind": "runtime-input",
+      "to": "project:skills-tests"
+    },
+    {
+      "from": "environment:RUSTUP_TOOLCHAIN",
+      "kind": "runtime-input",
+      "to": "project:skills-tests"
+    },
+    {
+      "from": "input:rust-cargo",
+      "kind": "runtime-input",
+      "to": "project:skills-tests"
+    },
+    {
+      "from": "input:rust-rustc",
+      "kind": "runtime-input",
+      "to": "project:skills-tests"
+    },
+    {
+      "from": "tool:cargo",
+      "kind": "runtime-input",
+      "to": "project:skills-tests"
+    },
+    {
+      "from": "tool:rustc",
+      "kind": "runtime-input",
+      "to": "project:skills-tests"
+    },
+    {
+      "from": "project:skills",
+      "kind": "test-execution",
+      "to": "test:skills-tests"
+    },
+    {
+      "from": "project:skills-tests",
+      "kind": "test-execution",
+      "to": "test:skills-tests"
     }
   ],
   "execution_plans": {
@@ -1120,6 +1553,16 @@
       ],
       "timeout_seconds": 30,
       "output_limit_bytes": 65536
+    },
+    "test:skills-tests": {
+      "operations": [
+        "validate.skills-contracts",
+        "verify.skills",
+        "build.skills",
+        "test.skills"
+      ],
+      "timeout_seconds": 600,
+      "output_limit_bytes": 2097152
     }
   },
   "cost_models": {
@@ -1134,6 +1577,10 @@
   "test_costs": [
     {
       "test": "rust-proof-policy-tests",
+      "cost": "unmeasured"
+    },
+    {
+      "test": "skills-tests",
       "cost": "unmeasured"
     }
   ]
