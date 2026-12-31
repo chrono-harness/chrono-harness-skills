@@ -210,6 +210,13 @@ pub fn mode(arg: &[u8]) -> Option<bool> {
     }
 }
 
+#[cfg_attr(verus_keep_ghost, verus_spec(show =>
+    ensures show == (only && arg@ == b"--version"@)
+))]
+pub fn version_request(arg: &[u8], only: bool) -> bool {
+    only && same(arg, b"--version")
+}
+
 #[cfg_attr(verus_keep_ghost, verus_spec(ok =>
     ensures ok == (confirmed && exited && success)
 ))]
