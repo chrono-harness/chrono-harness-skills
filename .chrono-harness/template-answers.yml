@@ -56,7 +56,14 @@ native_check_keep_seconds: 0
 portable_guides: true
 project_guide: '[Rust + Verus](.chrono-harness/TEMPLATE.md#rust-verus) · [简体中文](.chrono-harness/TEMPLATE.zh-CN.md#rust-verus)'
 publisher_workflow: Release
-release_plan: {}
+release_plan:
+    binary: chrono-skills
+    build: .github/release/build.sh
+    check:
+        file: file-checks.yml
+        name: check
+    kind: binary
+    version: 0.1.0
 repository: "chrono-harness/chrono-harness-skills"
 required_check: check / pull_request
 roadmap_actions_lock: false
