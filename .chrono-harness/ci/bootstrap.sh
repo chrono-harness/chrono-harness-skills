@@ -94,13 +94,23 @@ bootstrap_paths=$(mktemp "${RUNNER_TEMP:?missing Actions temporary directory}/te
 trap 'rm -f -- "$bootstrap_paths"' EXIT
 GITHUB_PATH=$bootstrap_paths /bin/sh "$launcher" ci-bootstrap "$0" || exit $?
 
-if [ -x .chrono-harness/bin/verus ]; then
-    if ! command -v mise >/dev/null; then
-        IFS= read -r mise_directory < "$bootstrap_paths" || exit $?
-        PATH=$mise_directory:$PATH
-        export PATH
-    fi
-    mise install rust || exit $?
+# The launcher uses a private download directory. Publish the verified
+# executable under the same job-local path for all unit and collection jobs.
+exec 3< "$bootstrap_paths" || exit $?
+manager=
+if ! command -v mise >/dev/null; then
+    IFS= read -r mise_directory <&3 || exit $?
+    [ -n "$mise_directory" ] && [ -x "$mise_directory/mise" ] || exit 1
+    manager=$RUNNER_TEMP/chrono-verified-mise
+    mkdir -m 700 "$manager" || exit $?
+    ln -s "$mise_directory/mise" "$manager/mise" || exit $?
+    PATH=$manager:$PATH
+    export PATH
 fi
-
-cat "$bootstrap_paths" >> "$github_path"
+if [ -x .chrono-harness/bin/verus ]; then
+    mise install rust 3<&- || exit $?
+fi
+if [ -n "$manager" ]; then
+    printf '%s\n' "$manager" >> "$github_path" || exit $?
+fi
+cat <&3 >> "$github_path"
